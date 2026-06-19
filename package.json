@@ -1,0 +1,29 @@
+{
+  "name": "paper-proofreading",
+  "version": "1.0.0",
+  "description": "Claude Code and OpenCode plugin for conference-grade academic proofreading and LaTeX workspace auditing. Two-phase detect-then-fix workflow for papers, proposals, theses, and figures.",
+  "type": "module",
+  "main": ".opencode/plugins/paper-proofreading.js",
+  "files": [
+    "skills",
+    "commands",
+    ".opencode"
+  ],
+  "license": "MIT",
+  "author": "Feugmo Group",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Feugmo-Group/paper-proofreading.git"
+  },
+  "keywords": [
+    "opencode",
+    "claude-code",
+    "skills",
+    "latex",
+    "proofreading",
+    "academic-writing",
+    "slurm",
+    "grant-proposal",
+    "research"
+  ]
+}

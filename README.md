@@ -58,6 +58,64 @@ You will see a confirmation message listing all available modes and example prom
 
 ---
 
+## Use with OpenCode
+
+[OpenCode](https://opencode.ai) reads the same `SKILL.md` format.
+Two install paths are available.
+
+### Option A — OpenCode plugin (recommended)
+
+Add to `~/.config/opencode/opencode.json`:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "paper-proofreading@git+https://github.com/Feugmo-Group/paper-proofreading.git"
+  ]
+}
+```
+
+Then symlink (or copy) the slash-command files:
+
+```bash
+git clone https://github.com/Feugmo-Group/paper-proofreading.git ~/code/paper-proofreading
+mkdir -p ~/.config/opencode/commands
+ln -s ~/code/paper-proofreading/commands/*.md ~/.config/opencode/commands/
+```
+
+Restart OpenCode:
+
+```bash
+pkill -f opencode
+rm -rf ~/.cache/opencode/node_modules/paper-proofreading 2>/dev/null
+opencode
+```
+
+Verify — in a new session run:
+
+```
+List the skills you have available.
+```
+
+or open the command palette (`ctrl+p`) and look for `/paper-proofreading`.
+
+### Option B — manual copy (quickest)
+
+```bash
+git clone https://github.com/Feugmo-Group/paper-proofreading.git ~/code/paper-proofreading
+mkdir -p ~/.config/opencode/commands
+cp ~/code/paper-proofreading/commands/paper-proofreading.md       ~/.config/opencode/commands/
+cp ~/code/paper-proofreading/commands/paper-proofreading-init.md  ~/.config/opencode/commands/
+```
+
+Restart OpenCode, then invoke with `/paper-proofreading` or `/paper-proofreading-init`.
+
+> **Note:** copies are static — re-copy after `git pull` to pick up updates.
+> Use symlinks (Option A) if you want updates to apply automatically.
+
+---
+
 ## Manual install
 
 ### Personal (all your projects)
